@@ -1,0 +1,311 @@
+import math
+import matplotlib.pyplot as plt
+
+def newton_second_law():
+    """Calculate force using Newton's second law: F = m * a"""
+    print("\n" + "="*60)
+    print("NEWTON'S SECOND LAW OF MOTION")
+    print("Formula: F = m × a")
+    print("Where: F = Force (N), m = Mass (kg), a = Acceleration (m/s²)")
+    print("="*60)
+    
+    try:
+        m = float(input("Enter mass (kg): "))
+        a = float(input("Enter acceleration (m/s²): "))
+        
+        if m <= 0 or a <= 0:
+            print("Mass and acceleration must be positive values!")
+            return
+        
+        F = m * a
+        print(f"\nResult: Force = {m} kg × {a} m/s² = {F:.2f} N")
+        
+        # Visualization
+        create_force_visualization(m, a, F)
+        
+    except ValueError:
+        print("Invalid input! Please enter numeric values.")
+
+def kinetic_energy():
+
+    """Calculate kinetic energy: KE = 1/2 * m * v²"""
+    print("\n" + "="*60)
+    print("KINETIC ENERGY")
+    print("Formula: KE = ½ × m × v²")
+    print("Where: KE = Kinetic Energy (J), m = Mass (kg), v = Velocity (m/s)")
+    print("="*60)
+    
+    try:
+        m = float(input("Enter mass (kg): "))
+        v = float(input("Enter velocity (m/s): "))
+        
+        if m <= 0 or v < 0:
+            print("Mass must be positive and velocity cannot be negative!")
+            return
+        
+        KE = 0.5 * m * v**2
+        print(f"\nResult: Kinetic Energy = ½ × {m} kg × ({v} m/s)² = {KE:.2f} J")
+        
+        # Visualization
+        velocities = [i * v / 10 for i in range(1, 11)]
+        energies = [0.5 * m * vel**2 for vel in velocities]
+        
+        plt.figure(figsize=(8, 5))
+        plt.plot(velocities, energies, 'b-o', linewidth=2)
+        plt.xlabel('Velocity (m/s)', fontsize=12)
+        plt.ylabel('Kinetic Energy (J)', fontsize=12)
+        plt.title(f'Kinetic Energy vs Velocity (m = {m} kg)', 
+
+fontsize=14, fontweight='bold')
+        plt.grid(True, alpha=0.3)
+        plt.fill_between(velocities, 0, energies, alpha=0.2, color='blue')
+        plt.tight_layout()
+        plt.show()
+        
+    except ValueError:
+        print("Invalid input! Please enter numeric values.")
+
+def gravitational_force():
+    """Calculate gravitational force: F = G * (m1 * m2) / r²"""
+    print("\n" + "="*60)
+    print("NEWTON'S LAW OF UNIVERSAL GRAVITATION")
+    print("Formula: F = G × (m₁ × m₂) / r²")
+    print("Where: F = Gravitational Force (N), G = 6.67430 × 10⁻¹¹ N•m²/kg²")
+    print("       m₁, m₂ = Masses of objects (kg), r = Distance between centers (m)")
+    print("="*60)
+    
+    try:
+        m1 = float(input("Enter mass of first object (kg): "))
+        m2 = float(input("Enter mass of second object (kg): "))
+        r = float(input("Enter distance between objects (m): "))
+        
+        if m1 <= 0 or m2 <= 0 or r <= 0:
+            print("Masses and distance must be positive values!")
+            return
+        
+
+        G = 6.67430e-11
+        F = G * (m1 * m2) / (r**2)
+        
+        print(f"\nResult: Gravitational Force = {G:.2e} × ({m1} × {m2}) / ({r})²")
+        print(f"       = {F:.2e} N")
+        
+        # Show comparison to Earth's gravity
+        earth_gravity = 9.81 * m1  # Force on m1 due to Earth's gravity
+        if earth_gravity > 0:
+            ratio = F / earth_gravity
+            print(f"\nComparison: This force is {ratio:.2e} times the weight of m1 on Earth")
+            
+    except ValueError:
+        print("Invalid input! Please enter numeric values.")
+
+def work_done():
+    """Calculate work done: W = F * d * cos(θ)"""
+    print("\n" + "="*60)
+    print("WORK DONE")
+    print("Formula: W = F × d × cos(θ)")
+    print("Where: W = Work (J), F = Force (N), d = Displacement (m), θ = Angle between force and displacement")
+    print("="*60)
+    
+    try:
+        F = float(input("Enter force (N): "))
+        d = float(input("Enter displacement (m): "))
+
+        angle_deg = float(input("Enter angle between force and displacement (degrees): "))
+        
+        if d < 0:
+            print("Displacement cannot be negative!")
+            return
+        
+        # Convert angle to radians
+        angle_rad = math.radians(angle_deg)
+        W = F * d * math.cos(angle_rad)
+        
+        print(f"\nResult: Work = {F} N × {d} m × cos({angle_deg}°)")
+        print(f"       = {W:.2f} J")
+        
+        # Interpretation
+        if math.isclose(abs(angle_deg), 0, abs_tol=1e-9):
+            print("Interpretation: Force and displacement are in the same direction (maximum work)")
+        elif math.isclose(abs(angle_deg), 90, abs_tol=1e-9):
+            print("Interpretation: Force is perpendicular to displacement (no work done)")
+        elif math.isclose(abs(angle_deg), 180, abs_tol=1e-9):
+            print("Interpretation: Force and displacement are opposite (negative work)")
+        
+    except ValueError:
+        print("Invalid input! Please enter numeric values.")
+
+def ohm_law():
+
+    """Calculate voltage using Ohm's law: V = I * R"""
+    print("\n" + "="*60)
+    print("OHM'S LAW")
+    print("Formula: V = I × R")
+    print("Where: V = Voltage (V), I = Current (A), R = Resistance (Ω)")
+    print("="*60)
+    
+    try:
+        I = float(input("Enter current (A): "))
+        R = float(input("Enter resistance (Ω): "))
+        
+        if I < 0 or R < 0:
+            print("Current and resistance cannot be negative!")
+            return
+        
+        V = I * R
+        print(f"\nResult: Voltage = {I} A × {R} Ω = {V:.2f} V")
+        
+        # Simple circuit visualization
+        print("\nCircuit Visualization:")
+        print("   ┌───/\/\/\/───┐")
+        print(f"   │   R = {R} Ω   │")
+        print("   │             │")
+        print(f"  (+) {V:.1f} V    I = {I} A")
+        print("   │             │")
+        print("   └─────|||─────┘")
+        
+    except ValueError:
+        print("Invalid input! Please enter numeric values.")
+
+
+def create_force_visualization(m, a, F):
+    """Create a simple visualization for force calculation"""
+    # Create a simple text-based visualization
+    print("\nVisualization:")
+    print(f"Mass: {m} kg")
+    print(f"Acceleration: {a} m/s²")
+    print(f"Force: {F} N")
+    print()
+    
+    # Create a proportional representation
+    mass_bar = "#" * min(30, int(m))
+    acc_bar = ">" * min(30, int(a * 5))
+    force_bar = "=" * min(30, int(F / 2))
+    
+    print(f"Mass ({m} kg)    : [{mass_bar:30}]")
+    print(f"Acceleration ({a} m/s²): [{acc_bar:30}]")
+    print(f"Force ({F} N)     : [{force_bar:30}]")
+    print("\n" + "-"*40)
+
+def display_menu():
+    """Display the main menu"""
+    print("\n" + "="*60)
+    print("PHYSICS FORMULAS CALCULATOR")
+    print("="*60)
+    print("\nAvailable Formulas:")
+    print("1. Newton's Second Law (F = m × a)")
+    print("2. Kinetic Energy (KE = ½ × m × v²)")
+    print("3. Gravitational Force (F = G × (m₁ × m₂) / r²)")
+    print("4. Work Done (W = F × d × cosθ)")
+
+    print("5. Ohm's Law (V = I × R)")
+    print("6. Exit")
+    print("-"*60)
+
+def main():
+    """Main program function"""
+    print("Welcome to the Physics Formulas Calculator!")
+    print("This program helps you calculate results using common physics formulas.")
+    
+    formulas = {
+        1: ("Newton's Second Law", newton_second_law),
+        2: ("Kinetic Energy", kinetic_energy),
+        3: ("Gravitational Force", gravitational_force),
+        4: ("Work Done", work_done),
+        5: ("Ohm's Law", ohm_law)
+    }
+    
+    while True:
+        display_menu()
+        
+        try:
+            choice = int(input("\nSelect a formula (1-6): "))
+            
+            if choice == 6:
+                print("\nThank you for using the Physics Formulas Calculator!")
+                print("Goodbye!")
+                break
+            elif 1 <= choice <= 5:
+
+                formula_name, formula_func = formulas[choice]
+                print(f"\nYou selected: {formula_name}")
+                formula_func()
+                
+                # Ask if user wants to continue
+                while True:
+                    continue_choice = input("\nWould you like to calculate again? (y/n): ").lower()
+                    if continue_choice in ['y', 'yes']:
+                        print("\n" + "-"*60)
+                        break
+                    elif continue_choice in ['n', 'no']:
+                        print("\nThank you for using the Physics Formulas Calculator!")
+                        print("Goodbye!")
+                        return
+                    else:
+                        print("Please enter 'y' or 'n'")
+            else:
+                print("Invalid choice! Please select a number between 1 and 6.")
+                
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+        except KeyboardInterrupt:
+            print("\n\nProgram interrupted. Exiting...")
+            break
+
+if __name__ == "__main__":
+    # Check if matplotlib is available
+
+    try:
+        import matplotlib
+        main()
+    except ImportError:
+        print("Error: Matplotlib is required for visualization features.")
+        print("Please install it using: pip install matplotlib")
+        
+        # Run without visualization
+        print("\nRunning in text-only mode...\n")
+        
+        # Remove matplotlib imports
+        import sys
+        sys.modules['matplotlib'] = None
+        sys.modules['matplotlib.pyplot'] = None
+        
+        # Redefine kinetic_energy function without visualization
+        def kinetic_energy():
+            """Calculate kinetic energy: KE = 1/2 * m * v² (text-only version)"""
+            print("\n" + "="*60)
+            print("KINETIC ENERGY")
+            print("Formula: KE = ½ × m × v²")
+            print("Where: KE = Kinetic Energy (J), m = Mass (kg), v = Velocity (m/s)")
+            print("="*60)
+            
+            try:
+                m = float(input("Enter mass (kg): "))
+                v = float(input("Enter velocity (m/s): "))
+
+                
+                if m <= 0 or v < 0:
+                    print("Mass must be positive and velocity cannot be negative!")
+                    return
+                
+                KE = 0.5 * m * v**2
+                print(f"\nResult: Kinetic Energy = ½ × {m} kg × ({v} m/s)² = {KE:.2f} J")
+                
+                # Text-based visualization
+                print("\nText Visualization:")
+                print(f"At velocity {v} m/s with mass {m} kg:")
+                print(f"The kinetic energy is {KE:.2f} Joules")
+                
+            except ValueError:
+                print("Invalid input! Please enter numeric values.")
+        
+        # Update the formulas dictionary
+        formulas = {
+            1: ("Newton's Second Law", newton_second_law),
+            2: ("Kinetic Energy", kinetic_energy),
+            3: ("Gravitational Force", gravitational_force),
+            4: ("Work Done", work_done),
+            5: ("Ohm's Law", ohm_law)
+        }
+        
+        main()
